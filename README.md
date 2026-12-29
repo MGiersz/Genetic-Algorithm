@@ -1,20 +1,43 @@
-# Przeszukiwanie ścieżki przy użyciu Algorytmu Genetycznego
+# Algorytm genetyczny: szukanie najlepszej ścieżki
 
-Projekt ten został wykonany w języku C++ z wykorzystaniem algorytmu genetycznego. Celem projektu jest znalezienie optymalnej ścieżki, która zbiera jak najwięcej punktów przechodząć przez drzwi, które dają punkty.
+Program w C++, który za pomocą algorytmu genetycznego szuka ścieżki zbierającej jak najwięcej punktów.
 
-## Opis Projektu
+## Na czym polega zadanie
 
-Algorytm genetyczny jest popularnym algorytmem metaheurystycznym wykorzystywanym do rozwiązywania problemów optymalizacji. W tym projekcie używamy go do znalezienia optymalnej ścieżki na mapie, zbierając jak najwięcej punktów.
+Ścieżka ma 100 kroków. W każdym kroku wybiera się jedne z 5 drzwi. Za niektórymi jest punkt, a za innymi nic. Układ punktów jest losowany przy każdym uruchomieniu.
 
-## Użyte Technologie
+Program kończy działanie, gdy znajdzie ścieżkę z największą możliwą liczbą punktów. Zwykle zajmuje mu to około 20 pokoleń.
 
-Projekt jest napisany w języku C++. Poniżej znajduje się krótka lista użytych technologii i bibliotek:
+## Jak to działa
 
-- C++: Główny język programowania
-- Algorytm Genetyczny: Wykorzystany do optymalizacji ścieżki
+1. Losuje 1000 ścieżek.
+2. Liczy punkty zebrane przez każdą z nich i sortuje je od najgorszej do najlepszej.
+3. Z lepszej połowy losuje pary rodziców. Każdy krok nowej ścieżki pochodzi od jednego z nich.
+4. 10 najlepszych ścieżek przechodzi dalej bez zmian.
+5. Powtarza kroki 2–4 aż do znalezienia najlepszej ścieżki.
 
-## Instrukcje Uruchomienia
+W każdym pokoleniu program wypisuje najlepszy wynik i zaznacza wybraną ścieżkę na czerwono.
 
-1. Sklonuj repozytorium na swój lokalny komputer.
-2. Skompiluj kod źródłowy przy użyciu odpowiedniego kompilatora C++(Przykładowo Visual Studio 2022).
-3. W kodzie źródłowym można zmienić parametry takie jak: populacja, długość ścieżki, ilość mutacji na populacje, ilość dźwi.
+Kod mutacji jest w pliku, ale jest wyłączony (zakomentowany).
+
+## Uruchomienie
+
+W Visual Studio 2022 otwórz plik `.sln` z folderu `genetic_algorithm/Path_searching_genetic_algorithm`.
+
+Z kompilatorem g++:
+
+```sh
+cd genetic_algorithm/Path_searching_genetic_algorithm/Path_searching_genetic_algorithm
+g++ -O2 -o ga Path_searching_genetic_algorithm.cpp
+./ga
+```
+
+## Parametry
+
+Można je zmienić na początku pliku `.cpp`:
+
+| Nazwa | Znaczenie | Wartość |
+|---|---|---|
+| `population` | liczba ścieżek w pokoleniu | 1000 |
+| `length_of_path` | liczba kroków | 100 |
+| `num_of_doors` | liczba drzwi w każdym kroku | 5 |
